@@ -10,6 +10,7 @@ const SUPABASE_URL = "https://mpxqdabkmhlzdwweuikk.supabase.co";
 const SUPABASE_KEY = "sb_publishable_Qp8JrbQYrylukDb6UuFRIQ_IyKorZNV";
 const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const MAX_INSCRICOES = 110;
+const INSCRICOES_ENCERRADAS = true;
 
 document.addEventListener("DOMContentLoaded", () => {
 
@@ -90,8 +91,53 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
 
+  // ── Bloqueio de Inscrições Encerradas ──
+  function applyInscricoesEncerradas() {
+    const formContent = document.getElementById("form-content");
+    const formClosed = document.getElementById("form-closed");
+    const signupSubtitle = document.getElementById("signup-subtitle");
+    const signupTitle = document.querySelector("#signup h2");
+
+    if (signupTitle) {
+      signupTitle.innerHTML = 'Inscrições <span class="text-[#f59e0b]">Encerradas</span>';
+    }
+
+    if (formContent) {
+      formContent.style.display = "none";
+    }
+    if (formClosed) {
+      formClosed.classList.add("show");
+    }
+    if (signupSubtitle) {
+      signupSubtitle.textContent = "As inscrições para o G.Gomes Day 2026 foram oficialmente encerradas.";
+      signupSubtitle.style.color = "#f59e0b";
+    }
+
+    // Atualizar botões de CTA da página
+    document.querySelectorAll('a[href="#signup"]').forEach((btn) => {
+      const span = btn.querySelector("span");
+      if (span) {
+        span.textContent = "Inscrições Encerradas";
+      }
+      btn.classList.add("opacity-90");
+    });
+
+    // Desabilitar todos os campos e botão do formulário
+    const form = document.getElementById("signup-form");
+    if (form) {
+      form.querySelectorAll("input, button").forEach((el) => {
+        el.disabled = true;
+      });
+    }
+  }
+
   // ── Verificação de Limite de Inscrições (110 Vagas) ──
   async function checkInscricoesLimit() {
+    if (INSCRICOES_ENCERRADAS) {
+      applyInscricoesEncerradas();
+      return true;
+    }
+
     try {
       const { count, error } = await supabaseClient
         .from('leads')
@@ -144,10 +190,23 @@ document.addEventListener("DOMContentLoaded", () => {
     const formContent = document.getElementById("form-content");
     const formSuccess = document.getElementById("form-success");
 
+    // Aplicar estado de bloqueio imediatamente se ativo
+    if (INSCRICOES_ENCERRADAS) {
+      applyInscricoesEncerradas();
+    }
+
     if (!form) return;
 
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
+      e.stopImmediatePropagation();
+
+      // Bloqueio rigoroso: se as inscrições estiverem encerradas, avisa e interrompe
+      if (INSCRICOES_ENCERRADAS) {
+        applyInscricoesEncerradas();
+        alert("Atenção: As inscrições para o G.Gomes Day 2026 foram encerradas! Caso deseje informações sobre lista de espera ou novas vagas, por favor procure o realizador do evento (G.Gomes Contabilidade).");
+        return;
+      }
 
       const nameInput = document.getElementById("input-name");
       const emailInput = document.getElementById("input-email");

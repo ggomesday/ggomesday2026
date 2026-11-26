@@ -74,8 +74,8 @@
     <!-- CTA + Mobile Toggle -->
     <div class="flex items-center gap-4">
       <div class="hidden sm:block">
-        <a href="#signup" class="btn-neon-primary text-xs md:text-sm py-2.5 px-6">
-          <span>Garantir Vaga</span>
+        <a href="#signup" class="btn-neon-primary text-xs md:text-sm py-2.5 px-6 opacity-90">
+          <span>Inscrições Encerradas</span>
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
         </a>
       </div>
@@ -93,8 +93,8 @@
       <a class="text-sm text-neutral-400 hover:text-white transition-colors py-2" href="#themes">Temas</a>
       <a class="text-sm text-neutral-400 hover:text-white transition-colors py-2" href="#signup">Inscreva-se</a>
       <div class="pt-2">
-        <a href="#signup" class="btn-neon-primary w-full py-3 text-sm justify-center">
-          <span>Garantir Vaga</span>
+        <a href="#signup" class="btn-neon-primary w-full py-3 text-sm justify-center opacity-90">
+          <span>Inscrições Encerradas</span>
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
         </a>
       </div>
@@ -140,8 +140,8 @@
       </p>
       <!-- CTAs -->
       <div class="flex flex-wrap items-center gap-6 animate-on-scroll" style="transition-delay: 300ms;">
-        <a href="#signup" class="btn-neon-primary h-[56px] px-8 text-base">
-          <span>Garantir Minha Vaga</span>
+        <a href="#signup" class="btn-neon-primary h-[56px] px-8 text-base opacity-90">
+          <span>Inscrições Encerradas</span>
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
         </a>
         <a href="#about" class="btn-secondary h-[56px] group">
@@ -284,8 +284,8 @@
           <img src="8.png" alt="G.Gomes Contabilidade" class="h-48 md:h-60 w-auto object-contain" />
         </div>
         <div class="mt-12 flex flex-wrap items-center gap-6 animate-on-scroll" style="transition-delay: 400ms;">
-          <a href="#signup" class="btn-neon-primary h-[52px] px-8 text-base">
-            <span>Quero Participar</span>
+          <a href="#signup" class="btn-neon-primary h-[52px] px-8 text-base opacity-90">
+            <span>Inscrições Encerradas</span>
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
           </a>
           <a href="#speakers" class="btn-secondary group">
@@ -671,35 +671,35 @@
     <div class="max-w-7xl mx-auto">
       <!-- Section Header -->
       <div class="text-center mb-16 animate-on-scroll">
-        <h2 class="text-3xl md:text-4xl font-semibold text-white tracking-tight mb-4">Garanta Sua <span class="text-[#196420]">Vaga</span></h2>
-        <p id="signup-subtitle" class="text-[#196420] text-sm max-w-md mx-auto transition-colors duration-300">Vagas limitadas. Inscreva-se agora e faça parte do evento que vai redefinir o futuro da sua empresa.</p>
+        <h2 class="text-3xl md:text-4xl font-semibold text-white tracking-tight mb-4">Inscrições <span class="text-[#f59e0b]">Encerradas</span></h2>
+        <p id="signup-subtitle" class="text-[#f59e0b] text-sm max-w-md mx-auto transition-colors duration-300 font-medium">As inscrições para o G.Gomes Day 2026 foram oficialmente encerradas.</p>
       </div>
 
       <!-- Form Card -->
       <div class="form-card animate-on-scroll" style="transition-delay: 200ms;">
         <!-- Glow Background -->
-        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] bg-[#196420] opacity-[0.03] blur-[100px] rounded-full pointer-events-none"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] bg-[#f59e0b] opacity-[0.03] blur-[100px] rounded-full pointer-events-none"></div>
 
-        <div id="form-content">
+        <div id="form-content" style="display: none;">
           <form id="signup-form" class="space-y-6 relative z-10">
             <div>
-              <label class="block text-xs font-medium text-[#196420] uppercase tracking-wider mb-2">Nome Completo</label>
-              <input id="input-name" class="form-input" type="text" placeholder="Seu nome completo" required/>
+              <label class="block text-xs font-medium text-neutral-400 uppercase tracking-wider mb-2">Nome Completo</label>
+              <input id="input-name" class="form-input" type="text" placeholder="Seu nome completo" disabled/>
             </div>
             <div>
-              <label class="block text-xs font-medium text-[#196420] uppercase tracking-wider mb-2">E-mail</label>
-              <input id="input-email" class="form-input" type="email" placeholder="seu@email.com" required/>
+              <label class="block text-xs font-medium text-neutral-400 uppercase tracking-wider mb-2">E-mail</label>
+              <input id="input-email" class="form-input" type="email" placeholder="seu@email.com" disabled/>
             </div>
             <div>
-              <label class="block text-xs font-medium text-[#196420] uppercase tracking-wider mb-2">Contato (WhatsApp/Telefone)</label>
-              <input id="input-phone" class="form-input" type="text" placeholder="(DD) 90000-0000" required/>
+              <label class="block text-xs font-medium text-neutral-400 uppercase tracking-wider mb-2">Contato (WhatsApp/Telefone)</label>
+              <input id="input-phone" class="form-input" type="text" placeholder="(DD) 90000-0000" disabled/>
             </div>
             <div>
-              <label class="block text-xs font-medium text-[#196420] uppercase tracking-wider mb-2">Nome da Empresa</label>
-              <input id="input-company" class="form-input" type="text" placeholder="Sua empresa" required/>
+              <label class="block text-xs font-medium text-neutral-400 uppercase tracking-wider mb-2">Nome da Empresa</label>
+              <input id="input-company" class="form-input" type="text" placeholder="Sua empresa" disabled/>
             </div>
-            <button type="submit" class="btn-neon-primary w-full h-[56px] mt-4 text-base">
-              <span>Quero Participar</span>
+            <button type="submit" class="btn-neon-primary w-full h-[56px] mt-4 text-base opacity-75 cursor-not-allowed" disabled>
+              <span>Inscrições Encerradas</span>
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
             </button>
           </form>
@@ -715,19 +715,19 @@
           <p class="text-neutral-400 text-sm">Você receberá todas as informações por e-mail em breve.</p>
         </div>
 
-        <!-- Limit Reached State (quando atinge 110 inscritos) -->
-        <div id="form-closed" class="form-closed">
+        <!-- Limit Reached State (quando atinge 110 inscritos ou encerrado) -->
+        <div id="form-closed" class="form-closed show">
           <div class="limit-icon">
             <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
               <path d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
             </svg>
           </div>
           <div class="mb-3">
-            <span class="limit-badge">LIMITE DE 110 VAGAS ATINGIDO</span>
+            <span class="limit-badge">INSCRIÇÕES ENCERRADAS</span>
           </div>
           <h3 class="text-2xl md:text-3xl font-semibold text-white mb-3">Inscrições Encerradas</h3>
           <p class="text-neutral-300 text-sm md:text-base leading-relaxed max-w-md mx-auto mb-6">
-            A capacidade máxima de <strong>110 participantes</strong> para o G.Gomes Day 2026 foi atingida.
+            Agradecemos a todos pelo grande interesse. As inscrições para o <strong>G.Gomes Day 2026</strong> foram oficialmente encerradas.
           </p>
           <div class="bg-white/[0.03] border border-white/10 rounded-2xl p-5 max-w-md mx-auto mb-6 text-left">
             <div class="flex items-center gap-2 mb-2">
@@ -735,7 +735,7 @@
               <p class="text-xs uppercase tracking-wider text-amber-400 font-semibold">Lista de Espera & Novas Vagas</p>
             </div>
             <p class="text-xs text-neutral-300 leading-relaxed">
-              Para verificar a liberação de novas vagas ou incluir seu nome na lista de espera, por favor <strong>procure o realizador do evento</strong> (G.Gomes Contabilidade).
+              Para verificar a liberação de eventuais vagas remanescentes ou incluir seu nome na lista de espera, por favor <strong>procure o realizador do evento</strong> (G.Gomes Contabilidade).
             </p>
           </div>
           <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
