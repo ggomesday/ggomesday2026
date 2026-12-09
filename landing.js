@@ -113,11 +113,15 @@ document.addEventListener("DOMContentLoaded", () => {
       signupSubtitle.style.color = "#f59e0b";
     }
 
-    // Atualizar botões de CTA da página
+    // Atualizar botões de CTA da página e remover setas
     document.querySelectorAll('a[href="#signup"]').forEach((btn) => {
       const span = btn.querySelector("span");
       if (span) {
         span.textContent = "Inscrições Encerradas";
+      }
+      const svg = btn.querySelector("svg");
+      if (svg) {
+        svg.remove();
       }
       btn.classList.add("opacity-90");
     });
@@ -128,6 +132,10 @@ document.addEventListener("DOMContentLoaded", () => {
       form.querySelectorAll("input, button").forEach((el) => {
         el.disabled = true;
       });
+      const submitSvg = form.querySelector('button[type="submit"] svg');
+      if (submitSvg) {
+        submitSvg.remove();
+      }
     }
   }
 
@@ -415,6 +423,565 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
 
+  // ── 9. Galeria de Fotos e Vídeos do Evento (Abas, Carrossel & Lightbox) ──
+  // Estrutura modular: para adicionar novas fotos, vídeos ou anos futuros (ex: "fotos-2027"),
+  // basta acrescentar novos objetos no array GALLERY_ALBUMS abaixo.
+  function createGalleryPlaceholderSvg(badge, title, subtitle) {
+    const esc = (s) => String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900">
+      <defs>
+        <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#071108"/>
+          <stop offset="50%" stop-color="#0b1f0d"/>
+          <stop offset="100%" stop-color="#040604"/>
+        </linearGradient>
+        <radialGradient id="glow" cx="50%" cy="42%" r="55%">
+          <stop offset="0%" stop-color="#0df06d" stop-opacity="0.22"/>
+          <stop offset="100%" stop-color="#0df06d" stop-opacity="0"/>
+        </radialGradient>
+        <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+          <path d="M 48 0 L 0 0 0 48" fill="none" stroke="rgba(13,240,109,0.08)" stroke-width="1"/>
+        </pattern>
+      </defs>
+      <rect width="1200" height="900" fill="url(#bg)"/>
+      <rect width="1200" height="900" fill="url(#grid)"/>
+      <rect width="1200" height="900" fill="url(#glow)"/>
+      <rect x="36" y="36" width="1128" height="828" rx="28" fill="none" stroke="rgba(13,240,109,0.22)" stroke-width="2"/>
+      <g transform="translate(600, 360)">
+        <circle r="78" fill="rgba(13,240,109,0.1)" stroke="rgba(13,240,109,0.45)" stroke-width="2"/>
+        <rect x="-32" y="-24" width="64" height="48" rx="8" fill="none" stroke="#0df06d" stroke-width="3"/>
+        <circle cx="-13" cy="-8" r="6" fill="#0df06d"/>
+        <polyline points="-26,18 -6,-2 8,10 18,1 28,18" fill="none" stroke="#0df06d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <rect x="470" y="480" width="260" height="38" rx="19" fill="rgba(13,240,109,0.14)" stroke="rgba(13,240,109,0.45)" stroke-width="1.5"/>
+      <text x="600" y="505" text-anchor="middle" fill="#0df06d" font-family="Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="2">${esc(badge)}</text>
+      <text x="600" y="568" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-size="34" font-weight="700">${esc(title)}</text>
+      <text x="600" y="610" text-anchor="middle" fill="#a3a3a3" font-family="Arial, sans-serif" font-size="21">${esc(subtitle)}</text>
+    </svg>`;
+    return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+  }
+
+  const GALLERY_ALBUMS = [
+    {
+      id: "fotos-2025",
+      label: "Fotos 2025",
+      type: "photos",
+      year: "2025",
+      description: "Registros especiais da edição 2025 do G.Gomes Day.",
+      items: [
+        {
+          src: createGalleryPlaceholderSvg("EDIÇÃO 2025", "Abertura Oficial G.Gomes Day", "Substituir por foto real da edição 2025"),
+          title: "Abertura Oficial — G.Gomes Day 2025"
+        },
+        {
+          src: createGalleryPlaceholderSvg("EDIÇÃO 2025", "Palestras & Conteúdo Prático", "Substituir por foto real da edição 2025"),
+          title: "Palestras & Conteúdo Prático — Edição 2025"
+        },
+        {
+          src: createGalleryPlaceholderSvg("EDIÇÃO 2025", "Networking Entre Empresários", "Substituir por foto real da edição 2025"),
+          title: "Networking Estratégico — Edição 2025"
+        },
+        {
+          src: createGalleryPlaceholderSvg("EDIÇÃO 2025", "Imersão em Inteligência Artificial", "Substituir por foto real da edição 2025"),
+          title: "Imersão em IA nos Negócios — Edição 2025"
+        },
+        {
+          src: createGalleryPlaceholderSvg("EDIÇÃO 2025", "Parceiros & Patrocinadores", "Substituir por foto real da edição 2025"),
+          title: "Espaço de Parceiros — Edição 2025"
+        },
+        {
+          src: createGalleryPlaceholderSvg("EDIÇÃO 2025", "Encerramento da Edição 2025", "Substituir por foto real da edição 2025"),
+          title: "Encerramento & Conexões — Edição 2025"
+        }
+      ]
+    },
+    {
+      id: "fotos-2026",
+      label: "Fotos 2026",
+      type: "photos",
+      year: "2026",
+      description: "Cobertura fotográfica oficial do G.Gomes Day 2026.",
+      items: [
+        {
+          src: "galeria/2026/foto-2026-01.jpg",
+          title: "Recepção Interativa — G.Gomes Day 2026",
+          objectPosition: "center 18%"
+        },
+        {
+          src: "galeria/2026/foto-2026-02.jpg",
+          title: "Equipe Realizadora no Palco — G.Gomes Day 2026",
+          objectPosition: "center 28%"
+        },
+        {
+          src: "galeria/2026/foto-2026-03.jpg",
+          title: "Abertura & Auditório — G.Gomes Day 2026",
+          objectPosition: "center center"
+        }
+      ]
+    },
+    {
+      id: "videos",
+      label: "Vídeos",
+      type: "videos",
+      year: "2025–2026",
+      description: "Assista aos vídeos, bastidores e tours oficiais do evento.",
+      items: [
+        {
+          youtubeId: "R4zN95lIQqs",
+          isVertical: true,
+          thumb: "ville-des-plantes-photo.jpg",
+          badge: "Local Oficial 2026",
+          duration: "Shorts",
+          title: "Tour Ville des Plantes — Local do Evento 2026",
+          description: "Conheça o espaço ao ar livre que recebe a edição 2026 em João Pessoa - PB."
+        },
+        {
+          youtubeId: "MxDbgj_1gEQ",
+          isVertical: false,
+          thumb: "https://i.ytimg.com/vi/MxDbgj_1gEQ/hqdefault.jpg",
+          badge: "Edição 2026",
+          duration: "Vídeo",
+          title: "G.Gomes Day 2026 — Destaques do Evento",
+          description: "Confira os momentos especiais, palestras e conexões do G.Gomes Day 2026."
+        },
+        {
+          youtubeId: "OESYOJBW4Ho",
+          isVertical: true,
+          thumb: "https://i.ytimg.com/vi/OESYOJBW4Ho/hq2.jpg",
+          badge: "Edição 2026",
+          duration: "Shorts",
+          title: "G.Gomes Day 2026 — Cobertura & Energia",
+          description: "Bastidores e registros marcantes da edição 2026 do G.Gomes Day."
+        }
+      ]
+    }
+  ];
+
+  function initEventGallery() {
+    const tabsBar = document.getElementById("gallery-tabs");
+    const stage = document.getElementById("gallery-stage");
+    const lightbox = document.getElementById("gallery-lightbox");
+    const lightboxMedia = document.getElementById("gallery-lightbox-media");
+    const lightboxTitle = document.getElementById("gallery-lightbox-title");
+    const lightboxBadge = document.getElementById("gallery-lightbox-badge");
+    const lightboxCounter = document.getElementById("gallery-lightbox-counter");
+    const lightboxClose = document.getElementById("gallery-lightbox-close");
+    const lightboxPrev = document.getElementById("gallery-lightbox-prev");
+    const lightboxNext = document.getElementById("gallery-lightbox-next");
+
+    if (!tabsBar || !stage || !GALLERY_ALBUMS.length) return;
+
+    let activeAlbumId = GALLERY_ALBUMS[0].id;
+    let lightboxState = { mode: null, albumId: null, index: 0 };
+    let activePanelCleanup = null;
+
+    function escapeHtml(str) {
+      return String(str || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    function renderTabs() {
+      tabsBar.innerHTML = GALLERY_ALBUMS.map((album) => {
+        const isActive = album.id === activeAlbumId;
+        return `
+          <button
+            type="button"
+            class="gallery-tab-btn ${isActive ? "is-active" : ""}"
+            role="tab"
+            aria-selected="${isActive ? "true" : "false"}"
+            data-gallery-tab="${escapeHtml(album.id)}">
+            <span>${escapeHtml(album.label)}</span>
+            <span class="gallery-tab-count">${album.items.length}</span>
+          </button>
+        `;
+      }).join("");
+
+      tabsBar.querySelectorAll("[data-gallery-tab]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const nextId = btn.getAttribute("data-gallery-tab");
+          if (nextId && nextId !== activeAlbumId) {
+            activeAlbumId = nextId;
+            renderTabs();
+            renderStage();
+          }
+        });
+      });
+    }
+
+    function getStepSize(track) {
+      const card = track.querySelector(".gallery-photo-card");
+      if (!card) return track.clientWidth;
+      const gap = parseFloat(getComputedStyle(track).columnGap || getComputedStyle(track).gap || "24") || 24;
+      const cardWidth = card.getBoundingClientRect().width + gap;
+      const visibleCards = Math.max(1, Math.floor((track.clientWidth + gap) / cardWidth));
+      return cardWidth * visibleCards;
+    }
+
+    function renderPhotosPanel(album) {
+      const slidesHtml = album.items.map((item, idx) => {
+        const objPosStyle = item.objectPosition ? `style="object-position: ${escapeHtml(item.objectPosition)};"` : "";
+        return `
+        <article class="gallery-photo-card group" data-photo-index="${idx}" tabindex="0" role="button" aria-label="Ampliar ${escapeHtml(item.title)}">
+          <div class="gallery-photo-thumb-wrap">
+            <img src="${escapeHtml(item.src)}" alt="${escapeHtml(item.title)}" class="gallery-photo-img" ${objPosStyle} loading="lazy" draggable="false" />
+            <div class="gallery-photo-overlay">
+              <span class="gallery-photo-zoom-pill">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+                <span>Ampliar</span>
+              </span>
+              <div>
+                <p class="text-xs uppercase tracking-wider text-[#0df06d] font-semibold mb-0.5">${escapeHtml(album.label)}</p>
+                <h3 class="text-sm font-medium text-white line-clamp-1">${escapeHtml(item.title)}</h3>
+              </div>
+            </div>
+          </div>
+        </article>
+      `;
+      }).join("");
+
+      stage.innerHTML = `
+        <div class="gallery-panel" role="tabpanel">
+          <div class="gallery-panel-meta">
+            <p class="text-sm text-neutral-400">${escapeHtml(album.description)} <span class="text-neutral-500">· Clique em uma foto para ampliar ou arraste para navegar.</span></p>
+            <div class="gallery-controls">
+              <button type="button" class="gallery-nav-btn" id="gallery-carousel-prev" aria-label="Slide anterior">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
+              </button>
+              <button type="button" class="gallery-nav-btn" id="gallery-carousel-next" aria-label="Próximo slide">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="gallery-carousel-wrapper">
+            <div class="gallery-carousel-track" id="gallery-carousel-track">
+              ${slidesHtml}
+            </div>
+          </div>
+
+          <div class="gallery-dots" id="gallery-dots" aria-label="Navegação por páginas do carrossel"></div>
+        </div>
+      `;
+
+      const track = document.getElementById("gallery-carousel-track");
+      const prevBtn = document.getElementById("gallery-carousel-prev");
+      const nextBtn = document.getElementById("gallery-carousel-next");
+      const dotsWrap = document.getElementById("gallery-dots");
+
+      if (!track) return;
+
+      let totalPages = 1;
+      let isMouseDown = false;
+      let startX = 0;
+      let startScrollLeft = 0;
+      let hasDragged = false;
+
+      function updatePaginationAndArrows() {
+        const step = getStepSize(track);
+        const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+        totalPages = step > 0 ? Math.max(1, Math.ceil(maxScroll / step) + 1) : 1;
+        const currentPage = maxScroll <= 2 ? 0 : Math.min(totalPages - 1, Math.round(track.scrollLeft / step));
+
+        if (prevBtn) prevBtn.disabled = track.scrollLeft <= 4;
+        if (nextBtn) nextBtn.disabled = track.scrollLeft >= maxScroll - 4;
+
+        if (dotsWrap) {
+          if (dotsWrap.childElementCount !== totalPages) {
+            dotsWrap.innerHTML = Array.from({ length: totalPages }, (_, i) => `
+              <button type="button" class="gallery-dot ${i === currentPage ? "is-active" : ""}" data-gallery-page="${i}" aria-label="Ir para grupo ${i + 1}"></button>
+            `).join("");
+            dotsWrap.querySelectorAll(".gallery-dot").forEach((dot) => {
+              dot.addEventListener("click", () => {
+                const pageIdx = Number(dot.getAttribute("data-gallery-page") || 0);
+                track.scrollTo({ left: Math.min(maxScroll, pageIdx * step), behavior: "smooth" });
+              });
+            });
+          } else {
+            dotsWrap.querySelectorAll(".gallery-dot").forEach((dot, i) => {
+              dot.classList.toggle("is-active", i === currentPage);
+            });
+          }
+        }
+      }
+
+      if (prevBtn) {
+        prevBtn.addEventListener("click", () => {
+          track.scrollBy({ left: -getStepSize(track), behavior: "smooth" });
+        });
+      }
+
+      if (nextBtn) {
+        nextBtn.addEventListener("click", () => {
+          track.scrollBy({ left: getStepSize(track), behavior: "smooth" });
+        });
+      }
+
+      // Arraste com mouse no desktop (no celular o scroll-snap touch já é nativo)
+      const onMouseDown = (e) => {
+        isMouseDown = true;
+        hasDragged = false;
+        startX = e.pageX;
+        startScrollLeft = track.scrollLeft;
+        track.classList.add("is-dragging");
+      };
+
+      const onMouseMove = (e) => {
+        if (!isMouseDown) return;
+        const dx = e.pageX - startX;
+        if (Math.abs(dx) > 6) hasDragged = true;
+        track.scrollLeft = startScrollLeft - dx;
+      };
+
+      const onMouseUp = () => {
+        if (!isMouseDown) return;
+        isMouseDown = false;
+        track.classList.remove("is-dragging");
+        setTimeout(() => { hasDragged = false; }, 60);
+      };
+
+      track.addEventListener("mousedown", onMouseDown);
+      window.addEventListener("mousemove", onMouseMove);
+      window.addEventListener("mouseup", onMouseUp);
+
+      // Detectar swipe no touch para não abrir lightbox durante arraste
+      let touchStartX = 0;
+      track.addEventListener("touchstart", (e) => {
+        touchStartX = e.touches[0].clientX;
+        hasDragged = false;
+      }, { passive: true });
+      track.addEventListener("touchmove", (e) => {
+        if (Math.abs(e.touches[0].clientX - touchStartX) > 10) {
+          hasDragged = true;
+        }
+      }, { passive: true });
+
+      track.querySelectorAll(".gallery-photo-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          if (hasDragged) return;
+          const idx = Number(card.getAttribute("data-photo-index") || 0);
+          openPhotoLightbox(album.id, idx);
+        });
+        card.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            const idx = Number(card.getAttribute("data-photo-index") || 0);
+            openPhotoLightbox(album.id, idx);
+          }
+        });
+      });
+
+      let scrollRaf = null;
+      track.addEventListener("scroll", () => {
+        if (scrollRaf) cancelAnimationFrame(scrollRaf);
+        scrollRaf = requestAnimationFrame(updatePaginationAndArrows);
+      }, { passive: true });
+
+      window.addEventListener("resize", updatePaginationAndArrows, { passive: true });
+      activePanelCleanup = () => {
+        window.removeEventListener("mousemove", onMouseMove);
+        window.removeEventListener("mouseup", onMouseUp);
+        window.removeEventListener("resize", updatePaginationAndArrows);
+        if (scrollRaf) cancelAnimationFrame(scrollRaf);
+      };
+      requestAnimationFrame(updatePaginationAndArrows);
+    }
+
+    function renderVideosPanel(album) {
+      const cardsHtml = album.items.map((video, idx) => {
+        const thumbUrl = video.thumb || (video.youtubeId ? `https://img.youtube.com/vi/${video.youtubeId}/hqdefault.jpg` : "");
+        return `
+          <article class="gallery-video-card group" data-video-index="${idx}" tabindex="0" role="button" aria-label="Reproduzir ${escapeHtml(video.title)}">
+            <div class="gallery-video-thumb-wrap">
+              <img src="${escapeHtml(thumbUrl)}" alt="${escapeHtml(video.title)}" class="gallery-video-thumb" loading="lazy" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent pointer-events-none"></div>
+              ${video.badge ? `<span class="gallery-video-badge">${escapeHtml(video.badge)}</span>` : ""}
+              ${video.duration ? `<span class="gallery-video-duration">${escapeHtml(video.duration)}</span>` : ""}
+              <span class="gallery-video-play-btn" aria-hidden="true">
+                <svg class="w-6 h-6 fill-current translate-x-0.5" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+              </span>
+            </div>
+            <div class="gallery-video-body">
+              <h3 class="text-base font-semibold text-white group-hover:text-[#0df06d] transition-colors">${escapeHtml(video.title)}</h3>
+              <p class="text-xs md:text-sm text-neutral-400 leading-relaxed">${escapeHtml(video.description || "")}</p>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      stage.innerHTML = `
+        <div class="gallery-panel" role="tabpanel">
+          <div class="gallery-panel-meta">
+            <p class="text-sm text-neutral-400">${escapeHtml(album.description)} <span class="text-neutral-500">· Clique em qualquer vídeo para reproduzir.</span></p>
+          </div>
+          <div class="gallery-videos-grid">
+            ${cardsHtml}
+          </div>
+        </div>
+      `;
+
+      stage.querySelectorAll(".gallery-video-card").forEach((card) => {
+        const triggerPlay = () => {
+          const idx = Number(card.getAttribute("data-video-index") || 0);
+          openVideoLightbox(album.id, idx);
+        };
+        card.addEventListener("click", triggerPlay);
+        card.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            triggerPlay();
+          }
+        });
+      });
+    }
+
+    function renderStage() {
+      if (typeof activePanelCleanup === "function") {
+        activePanelCleanup();
+        activePanelCleanup = null;
+      }
+      const album = GALLERY_ALBUMS.find((a) => a.id === activeAlbumId) || GALLERY_ALBUMS[0];
+      if (!album) return;
+      if (album.type === "videos") {
+        renderVideosPanel(album);
+      } else {
+        renderPhotosPanel(album);
+      }
+    }
+
+    function renderLightboxContent() {
+      const album = GALLERY_ALBUMS.find((a) => a.id === lightboxState.albumId);
+      if (!album || !lightboxMedia) return;
+
+      const total = album.items.length;
+      const idx = ((lightboxState.index % total) + total) % total;
+      lightboxState.index = idx;
+      const item = album.items[idx];
+
+      if (lightboxBadge) lightboxBadge.textContent = album.label;
+      if (lightboxTitle) lightboxTitle.textContent = item.title || "";
+      if (lightboxCounter) lightboxCounter.textContent = `${idx + 1} / ${total}`;
+
+      const showNav = total > 1;
+      if (lightboxPrev) lightboxPrev.style.display = showNav ? "flex" : "none";
+      if (lightboxNext) lightboxNext.style.display = showNav ? "flex" : "none";
+
+      if (lightboxState.mode === "videos") {
+        const verticalClass = item.isVertical ? "is-vertical" : "";
+        if (item.youtubeId) {
+          lightboxMedia.innerHTML = `
+            <div class="gallery-lightbox-video-wrap ${verticalClass}">
+              <iframe
+                src="https://www.youtube.com/embed/${escapeHtml(item.youtubeId)}?autoplay=1&playsinline=1&rel=0&modestbranding=1"
+                title="${escapeHtml(item.title)}"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen>
+              </iframe>
+            </div>
+          `;
+        } else if (item.videoSrc) {
+          lightboxMedia.innerHTML = `
+            <div class="gallery-lightbox-video-wrap ${verticalClass}">
+              <video src="${escapeHtml(item.videoSrc)}" controls autoplay playsinline></video>
+            </div>
+          `;
+        } else {
+          lightboxMedia.innerHTML = `
+            <div class="gallery-lightbox-video-wrap flex flex-col items-center justify-center p-8 text-center">
+              <div class="w-16 h-16 rounded-full bg-[#196420]/20 border border-[#0df06d]/40 flex items-center justify-center text-[#0df06d] mb-4">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              </div>
+              <h4 class="text-lg font-semibold text-white mb-2">${escapeHtml(item.title)}</h4>
+              <p class="text-sm text-neutral-400 max-w-md">Vídeo em edição/preparação. Assim que publicado, o player será reproduzido diretamente aqui.</p>
+            </div>
+          `;
+        }
+      } else {
+        lightboxMedia.innerHTML = `<img src="${escapeHtml(item.src)}" alt="${escapeHtml(item.title)}" />`;
+      }
+    }
+
+    function openPhotoLightbox(albumId, index) {
+      if (!lightbox) return;
+      lightboxState = { mode: "photos", albumId, index };
+      renderLightboxContent();
+      lightbox.classList.add("is-open");
+      lightbox.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+      if (lightboxClose) setTimeout(() => lightboxClose.focus(), 60);
+    }
+
+    function openVideoLightbox(albumId, index) {
+      if (!lightbox) return;
+      lightboxState = { mode: "videos", albumId, index };
+      renderLightboxContent();
+      lightbox.classList.add("is-open");
+      lightbox.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+      if (lightboxClose) setTimeout(() => lightboxClose.focus(), 60);
+    }
+
+    function closeLightbox() {
+      if (!lightbox || !lightbox.classList.contains("is-open")) return;
+      lightbox.classList.remove("is-open");
+      lightbox.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+      if (lightboxMedia) lightboxMedia.innerHTML = "";
+    }
+
+    function stepLightbox(delta) {
+      if (!lightbox || !lightbox.classList.contains("is-open")) return;
+      lightboxState.index += delta;
+      renderLightboxContent();
+    }
+
+    if (lightboxClose) {
+      lightboxClose.addEventListener("click", closeLightbox);
+    }
+    if (lightboxPrev) {
+      lightboxPrev.addEventListener("click", (e) => {
+        e.stopPropagation();
+        stepLightbox(-1);
+      });
+    }
+    if (lightboxNext) {
+      lightboxNext.addEventListener("click", (e) => {
+        e.stopPropagation();
+        stepLightbox(1);
+      });
+    }
+
+    // Fechar ao clicar fora da imagem/vídeo (no backdrop escuro)
+    if (lightbox) {
+      lightbox.addEventListener("click", (e) => {
+        if (e.target === lightbox) {
+          closeLightbox();
+        }
+      });
+
+      // Suporte a swipe dentro do lightbox no celular
+      let lbTouchX = 0;
+      lightbox.addEventListener("touchstart", (e) => {
+        lbTouchX = e.touches[0].clientX;
+      }, { passive: true });
+      lightbox.addEventListener("touchend", (e) => {
+        const dx = e.changedTouches[0].clientX - lbTouchX;
+        if (Math.abs(dx) > 45) {
+          stepLightbox(dx < 0 ? 1 : -1);
+        }
+      }, { passive: true });
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (!lightbox || !lightbox.classList.contains("is-open")) return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft") stepLightbox(-1);
+      if (e.key === "ArrowRight") stepLightbox(1);
+    });
+
+    renderTabs();
+    renderStage();
+  }
+
+
   // ── Initialize All ──
   checkInscricoesLimit();
   initScrollAnimations();
@@ -425,6 +992,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initParallaxGlow();
   initActiveNavHighlight();
   initVenueVideoModal();
+  initEventGallery();
 
 });
 
