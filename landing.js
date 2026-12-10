@@ -571,7 +571,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (!tabsBar || !stage || !GALLERY_ALBUMS.length) return;
 
-    let activeAlbumId = GALLERY_ALBUMS[0].id;
+    const DEFAULT_GALLERY_ALBUM_ID = "fotos-2026";
+    let activeAlbumId = GALLERY_ALBUMS.some((a) => a.id === DEFAULT_GALLERY_ALBUM_ID)
+      ? DEFAULT_GALLERY_ALBUM_ID
+      : GALLERY_ALBUMS[0].id;
     let lightboxState = { mode: null, albumId: null, index: 0 };
     let activePanelCleanup = null;
 
