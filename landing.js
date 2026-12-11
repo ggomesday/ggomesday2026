@@ -467,31 +467,122 @@ document.addEventListener("DOMContentLoaded", () => {
       label: "Fotos 2025",
       type: "photos",
       year: "2025",
-      description: "Registros especiais da edição 2025 do G.Gomes Day.",
+      description: "Cobertura fotográfica oficial da edição 2025 do G.Gomes Day.",
       items: [
         {
-          src: createGalleryPlaceholderSvg("EDIÇÃO 2025", "Abertura Oficial G.Gomes Day", "Substituir por foto real da edição 2025"),
-          title: "Abertura Oficial — G.Gomes Day 2025"
+          src: "galeria/2025/foto-2025-01.jpg",
+          title: "Palestra & Auditório — G.Gomes Day 2025",
+          objectPosition: "center center"
         },
         {
-          src: createGalleryPlaceholderSvg("EDIÇÃO 2025", "Palestras & Conteúdo Prático", "Substituir por foto real da edição 2025"),
-          title: "Palestras & Conteúdo Prático — Edição 2025"
+          src: "galeria/2025/foto-2025-02.jpg",
+          title: "Equipe Organizadora & Mascotes — G.Gomes Day 2025",
+          objectPosition: "center 22%"
         },
         {
-          src: createGalleryPlaceholderSvg("EDIÇÃO 2025", "Networking Entre Empresários", "Substituir por foto real da edição 2025"),
-          title: "Networking Estratégico — Edição 2025"
+          src: "galeria/2025/foto-2025-03.jpg",
+          title: "Som & Recepção ao Vivo — G.Gomes Day 2025",
+          objectPosition: "center 20%"
         },
         {
-          src: createGalleryPlaceholderSvg("EDIÇÃO 2025", "Imersão em Inteligência Artificial", "Substituir por foto real da edição 2025"),
-          title: "Imersão em IA nos Negócios — Edição 2025"
+          src: "galeria/2025/foto-2025-04.jpg",
+          title: "Apresentação Oficial — G.Gomes Day 2025",
+          objectPosition: "center 18%"
         },
         {
-          src: createGalleryPlaceholderSvg("EDIÇÃO 2025", "Parceiros & Patrocinadores", "Substituir por foto real da edição 2025"),
-          title: "Espaço de Parceiros — Edição 2025"
+          src: "galeria/2025/foto-2025-05.jpg",
+          title: "Palco Principal & Público — G.Gomes Day 2025",
+          objectPosition: "center 30%"
         },
         {
-          src: createGalleryPlaceholderSvg("EDIÇÃO 2025", "Encerramento da Edição 2025", "Substituir por foto real da edição 2025"),
-          title: "Encerramento & Conexões — Edição 2025"
+          src: "galeria/2025/foto-2025-06.jpg",
+          title: "Abertura G.Gomes Day 2025",
+          objectPosition: "center 25%"
+        },
+        {
+          src: "galeria/2025/foto-2025-07.jpg",
+          title: "Novo Ciclo Econômico — Palestra 2025",
+          objectPosition: "center 20%"
+        },
+        {
+          src: "galeria/2025/foto-2025-08.jpg",
+          title: "Conteúdo Prático & Estratégia — Edição 2025",
+          objectPosition: "center 20%"
+        },
+        {
+          src: "galeria/2025/foto-2025-09.jpg",
+          title: "Imersão com a Plateia — G.Gomes Day 2025",
+          objectPosition: "center 20%"
+        },
+        {
+          src: "galeria/2025/foto-2025-10.jpg",
+          title: "Cases & Insights — G.Gomes Day 2025",
+          objectPosition: "center 30%"
+        },
+        {
+          src: "galeria/2025/foto-2025-11.jpg",
+          title: "Estrutura & Palco — G.Gomes Day 2025",
+          objectPosition: "center center"
+        },
+        {
+          src: "galeria/2025/foto-2025-12.jpg",
+          title: "Visão Empresarial — G.Gomes Day 2025",
+          objectPosition: "center 30%"
+        },
+        {
+          src: "galeria/2025/foto-2025-13.jpg",
+          title: "Interação no Palco — G.Gomes Day 2025",
+          objectPosition: "center 22%"
+        },
+        {
+          src: "galeria/2025/foto-2025-14.jpg",
+          title: "Painel & Bate-Papo — G.Gomes Day 2025",
+          objectPosition: "center 18%"
+        },
+        {
+          src: "galeria/2025/foto-2025-15.jpg",
+          title: "Momento de Premiação — G.Gomes Day 2025",
+          objectPosition: "center 20%"
+        },
+        {
+          src: "galeria/2025/foto-2025-16.jpg",
+          title: "Painel & Bate-Papo Descontraído — G.Gomes Day 2025",
+          objectPosition: "center 18%"
+        },
+        {
+          src: "galeria/2025/foto-2025-17.jpg",
+          title: "Debate & Troca de Experiências — G.Gomes Day 2025",
+          objectPosition: "center 20%"
+        },
+        {
+          src: "galeria/2025/foto-2025-18.jpg",
+          title: "Painel Completo & Auditório — G.Gomes Day 2025",
+          objectPosition: "center 25%"
+        },
+        {
+          src: "galeria/2025/foto-2025-19.jpg",
+          title: "Equipe G.Gomes no Palco — G.Gomes Day 2025",
+          objectPosition: "center 20%"
+        },
+        {
+          src: "galeria/2025/foto-2025-20.jpg",
+          title: "Networking & Confraternização — G.Gomes Day 2025",
+          objectPosition: "center 20%"
+        },
+        {
+          src: "galeria/2025/foto-2025-21.jpg",
+          title: "Gastronomia & Coffee Break — G.Gomes Day 2025",
+          objectPosition: "center center"
+        },
+        {
+          src: "galeria/2025/foto-2025-22.jpg",
+          title: "Robô de LED & Atração Futurista — G.Gomes Day 2025",
+          objectPosition: "center 18%"
+        },
+        {
+          src: "galeria/2025/foto-2025-23.jpg",
+          title: "Show do Robô & Interação com o Público — G.Gomes Day 2025",
+          objectPosition: "center 18%"
         }
       ]
     },
