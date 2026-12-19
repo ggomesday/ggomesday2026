@@ -607,6 +607,111 @@ document.addEventListener("DOMContentLoaded", () => {
           src: "galeria/2026/foto-2026-03.jpg",
           title: "Abertura & Auditório — G.Gomes Day 2026",
           objectPosition: "center center"
+        },
+        {
+          src: "galeria/2026/foto-2026-04.jpg",
+          title: "Gastronomia & Parceiros — Hakone Sushi",
+          objectPosition: "center 60%"
+        },
+        {
+          src: "galeria/2026/foto-2026-05.jpg",
+          title: "Palestra no Palco — G.Gomes Day 2026",
+          objectPosition: "center 18%"
+        },
+        {
+          src: "galeria/2026/foto-2026-06.jpg",
+          title: "Apresentação & Conteúdo — G.Gomes Day 2026",
+          objectPosition: "center 18%"
+        },
+        {
+          src: "galeria/2026/foto-2026-07.jpg",
+          title: "Dinâmica e Interação no Palco — G.Gomes Day 2026",
+          objectPosition: "center 18%"
+        },
+        {
+          src: "galeria/2026/foto-2026-08.jpg",
+          title: "Troféus Oficiais — G.Gomes Day 2026",
+          objectPosition: "center 55%"
+        },
+        {
+          src: "galeria/2026/foto-2026-09.jpg",
+          title: "Atração Espelhada & Boas-Vindas — G.Gomes Day 2026",
+          objectPosition: "center 22%"
+        },
+        {
+          src: "galeria/2026/foto-2026-10.jpg",
+          title: "Condução & Abertura — G.Gomes Day 2026",
+          objectPosition: "center 18%"
+        },
+        {
+          src: "galeria/2026/foto-2026-11.jpg",
+          title: "Palestra sobre IA na Prática — G.Gomes Day 2026",
+          objectPosition: "center 22%"
+        },
+        {
+          src: "galeria/2026/foto-2026-12.jpg",
+          title: "Participantes & Plateia — G.Gomes Day 2026",
+          objectPosition: "center 38%"
+        },
+        {
+          src: "galeria/2026/foto-2026-13.jpg",
+          title: "Apresentação Oficial — G.Gomes Day 2026",
+          objectPosition: "center 18%"
+        },
+        {
+          src: "galeria/2026/foto-2026-14.jpg",
+          title: "Público & Conexões — G.Gomes Day 2026",
+          objectPosition: "center 35%"
+        },
+        {
+          src: "galeria/2026/foto-2026-15.jpg",
+          title: "Imersão no Evento — G.Gomes Day 2026",
+          objectPosition: "center 25%"
+        },
+        {
+          src: "galeria/2026/foto-2026-16.jpg",
+          title: "Participantes no Ville des Plantes — 2026",
+          objectPosition: "center 25%"
+        },
+        {
+          src: "galeria/2026/foto-2026-17.jpg",
+          title: "Networking & Plateia — G.Gomes Day 2026",
+          objectPosition: "center 30%"
+        },
+        {
+          src: "galeria/2026/foto-2026-18.jpg",
+          title: "Convidados Especiais na Plateia — 2026",
+          objectPosition: "center 40%"
+        },
+        {
+          src: "galeria/2026/foto-2026-19.jpg",
+          title: "Livro Tiktokizando & Homenagem — G.Gomes Day 2026",
+          objectPosition: "center 20%"
+        },
+        {
+          src: "galeria/2026/foto-2026-20.jpg",
+          title: "Energia & Celebração com a Plateia — G.Gomes Day 2026",
+          objectPosition: "center 22%"
+        },
+        {
+          src: "galeria/2026/foto-2026-21.jpg",
+          title: "Liderança & Visão no Palco — G.Gomes Day 2026",
+          objectPosition: "center 22%"
+        },
+        {
+          src: "galeria/2026/foto-2026-22.jpg",
+          title: "Conexões & Parcerias Reais — G.Gomes Day 2026",
+          objectPosition: "center 25%"
+        },
+        {
+          src: "galeria/2026/foto-2026-23.jpg",
+          title: "Insights & Estratégias Empresariais — G.Gomes Day 2026",
+          objectPosition: "center 20%"
+        },
+        {
+          src: "galeria/2026/foto-2026-24.jpg",
+          title: "Bastidores & Apresentação — G.Gomes Day 2026",
+          objectPosition: "center 18%"
         }
       ]
     },
